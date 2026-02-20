@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+</head>
+<body>
+
+    <h1>📌 Daily Work Habit Tracker</h1>
+
+    <a href="/add_page">
+        <button>Add New Habit</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Habit Name</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for habit in habits %}
+        <tr>
+            <td>{{ habit[0] }}</td>
+            <td>{{ habit[1] }}</td>
+            <td>{{ habit[2] }}</td>
+            <td>{{ habit[3] }}</td>
+            <td>
+                {% if habit[4] == "Completed" %}
+                    ✅ Completed
+                {% else %}
+                    ❌ Pending
+                {% endif %}
+            </td>
+            <td>
+                {% if habit[4] == "Pending" %}
+                <a href="/complete/{{ habit[0] }}">
+                    <button>Mark Complete</button>
+                </a>
+                {% endif %}
+
+                <a href="/delete/{{ habit[0] }}">
+                    <button>Delete</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
